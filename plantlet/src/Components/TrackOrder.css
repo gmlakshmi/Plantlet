@@ -1,0 +1,72 @@
+/* src/Components/TrackOrder.css */
+
+.to-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(900px 320px at -10% -10%, #e6f7e2 0%, transparent 60%),
+    radial-gradient(900px 320px at 110% 110%, #ffe7c7 0%, transparent 60%),
+    #f7faf5;
+  padding: 24px;
+}
+
+.to-card {
+  width: min(880px, 100%);
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0,0,0,.14);
+  padding: 18px;
+}
+
+.to-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 6px 2px 10px;
+}
+.muted { color: #5b6a68; }
+.badge {
+  padding: 6px 10px; border-radius: 999px; font-weight: 800; font-size: .85rem;
+  background: #eef2f1; color: #2a2a2a; border: 1px solid rgba(0,0,0,.06);
+}
+.badge.processing { background: #f1f8e9; color: #2e7d32; border-color: #cde7c4; }
+.badge.dispatched { background: #e3f2fd; color: #1565c0; border-color: #bbdefb; }
+.badge.ofd { background: #fff8e1; color: #ef6c00; border-color: #ffe0b2; }
+.badge.delivered { background: #e8f5e9; color: #2e7d32; border-color: #c8e6c9; }
+
+.to-track { margin-top: 8px; display: grid; gap: 10px; }
+.bar {
+  height: 8px; background: #eef4ea; border-radius: 999px; position: relative; overflow: hidden;
+}
+.fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg,#66bb6a,#8bc34a);
+  border-radius: 999px;
+  transition: width .6s ease;
+}
+
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+}
+.steps li {
+  display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px;
+}
+.dot {
+  width: 12px; height: 12px; border-radius: 999px; background: #cfd8dc; display: inline-block;
+}
+.steps li.done .dot, .steps li.active .dot { background: #66bb6a; }
+.lbl { font-weight: 800; color: #233; }
+.txt small { color: #667; }
+
+.to-actions { margin-top: 14px; display: flex; gap: 10px; justify-content: center; }
+.btn { text-decoration: none; border-radius: 10px; font-weight: 800; padding: 10px 14px; border: 0; }
+.btn.primary { background: #8b633f; color: #fff; }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.ghost { background: transparent; color: #6b4f3b; border: 1px solid rgba(0,0,0,.12); }
+.btn.ghost:hover { background: rgba(0,0,0,.04); }
+
+@media (max-width: 620px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+}

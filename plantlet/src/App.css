@@ -1,0 +1,58 @@
+/* src/App.css */
+/* Global settings and sensible defaults */
+:root{
+  /* Single place to control desktop container width */
+  --container-max: 1920px;
+  --page-bg: #ffffff;
+  --text-color: #222;
+}
+
+/* Base reset */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--page-bg);
+  color: var(--text-color);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* avoid right-side gap on desktop scrollbars */
+}
+
+/* Let sections control width (no global clamp) */
+#root {
+  width: 100%;
+  max-width: none;  /* removed 1280px cap */
+  margin: 0;
+  padding: 0;
+  text-align: initial;
+}
+
+/* Reusable centered container helper */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+
+/* Demo legacy (harmless) */
+.logo { height: 6em; padding: 1.5em; transition: filter 300ms; will-change: filter; }
+.logo:hover { filter: drop-shadow(0 0 2em #646cffaa); }
+.logo.react:hover { filter: drop-shadow(0 0 2em #61dafbaa); }
+
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo { animation: logo-spin infinite 20s linear; }
+}
+
+.card { padding: 2em; }
+.read-the-docs { color: #888; }

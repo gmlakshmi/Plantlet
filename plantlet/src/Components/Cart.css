@@ -1,0 +1,177 @@
+/* src/Components/cart.css */
+
+.cart-screen {
+  min-height: 100vh;
+  background: #f6f3e9;
+  display: grid;
+  place-items: start center;
+  padding: 24px 12px;
+}
+
+/* Beige cart panel like the screenshot */
+.cart-panel {
+  width: min(880px, 100%);
+  background: #e9ddc4;
+  color: #2c2c2c;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+/* Header */
+.cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.icon-btn {
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.icon-btn:hover { background: rgba(0,0,0,.06); }
+
+/* Empty */
+.empty { padding: 18px; }
+.link { color: #6b4f3b; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* Rows */
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 14px 18px;
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  max-height: 58vh;
+}
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f7f1de;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 12px;
+}
+.thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #fff;
+}
+.info { display: grid; gap: 6px; }
+.name { font-weight: 700; }
+.price { color: #6a5f51; font-weight: 600; }
+
+/* Quantity group with green outline — aligned */
+.qty-wrap {
+  display: inline-flex;
+  align-items: center;     /* vertical center buttons/input */                 /* [web:271] */
+  gap: 6px;
+  padding: 4px;
+  border: 2px solid #64a96b;
+  border-radius: 8px;
+  background: #fff;
+  height: 36px;            /* stabilize group height */                        /* [web:262] */
+}
+
+/* Equal control sizes */
+.step,
+.qty-input {
+  height: 28px;
+  line-height: 28px;       /* center glyphs */                                 /* [web:262] */
+  font-size: 16px;
+}
+
+/* Text-only +/- buttons (remove box) */
+.step {
+  border: none;
+  background: none;
+  -webkit-appearance: none; /* strip native UI */                               /* [web:304] */
+  appearance: none;         /* modern property */                               /* [web:304] */
+  padding: 0;
+  min-width: 0;
+  width: auto;              /* size by glyph */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2b2b2b;
+  cursor: pointer;
+  font-weight: 700;         /* clearer symbols */
+  font-size: 18px;
+}
+
+/* Remove default focus ring, add subtle custom focus */
+.step:focus { outline: none; }
+.step:focus-visible {
+  outline: 2px solid #9fd3a5;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.step::-moz-focus-inner { border: 0; } /* FF inner focus reset */               /* [web:310] */
+
+/* Number input */
+.qty-input {
+  width: 48px;
+  text-align: center;
+  border: 0;
+  outline: none;
+  padding: 0;
+}
+.qty-input:focus { box-shadow: inset 0 0 0 2px rgba(100,169,107,.35); }
+
+/* Hide native spinners for consistent alignment */
+.qty-input[type=number]::-webkit-inner-spin-button,
+.qty-input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+} /* Chrome/Safari/Edge/Opera */                                                 /* [web:272][web:284] */
+.qty-input[type=number] { -moz-appearance: textfield; } /* Firefox */           /* [web:280] */
+
+/* Remove + line total */
+.trash { background: transparent; border: 0; cursor: pointer; font-size: 18px; opacity: .85; }
+.trash:hover { opacity: 1; }
+.line-total { font-weight: 800; }
+
+/* Footer */
+.cart-bottom {
+  padding: 16px 18px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  background: #efe6cf;
+  display: grid;
+  gap: 12px;
+}
+.sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.checkout-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #8b633f;
+  color: #fff;
+  font-weight: 800;
+}
+.checkout-btn:hover { filter: brightness(1.05); }
+
+@media (max-width: 560px) {
+  .cart-row { grid-template-columns: 56px 1fr auto; }
+  .line-total { grid-column: 2 / -1; justify-self: end; }
+}

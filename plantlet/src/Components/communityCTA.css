@@ -1,0 +1,81 @@
+/* src/CommunityCTA.css */
+
+/* Section background and spacing */
+.cta-section {
+  background: #EEEBDD;                 /* light beige backdrop */
+  color: #2b2b2b;
+  padding: 56px 16px;
+}
+
+/* Container and typography */
+.cta-container {
+  width: min(92vw, 900px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-title {
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .2px;
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.1rem);
+  color: #3b2f25;                      /* deep brown heading */
+}
+
+.cta-sub {
+  margin: 0 auto 24px;
+  max-width: 70ch;
+  color: #7a6a5b;                       /* muted brown/gray */
+  font-size: clamp(0.96rem, 0.9rem + .3vw, 1.05rem);
+}
+
+/* Actions row */
+.cta-actions {
+  display: inline-flex;
+  gap: 14px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .05s ease;
+  min-width: 160px;                     /* matches wide buttons in image */
+}
+
+/* Filled brown button */
+.btn-solid {
+  background: #A77A4A;                  /* warm brown */
+  color: #fff;
+  border: 1px solid #A77A4A;
+}
+.btn-solid:hover {
+  background: #936a40;
+  border-color: #936a40;
+}
+.btn-solid:active { transform: translateY(1px); }
+
+/* Soft outline button */
+.btn-outline {
+  background: transparent;
+  color: #5a4a3b;                       /* text brown */
+  border: 1px solid #d7c8b3;            /* soft beige border */
+  background-clip: padding-box;
+}
+.btn-outline:hover {
+  background: rgba(215, 200, 179, 0.25);
+  border-color: #cdbb9f;
+}
+.btn-outline:active { transform: translateY(1px); }
+
+/* Responsive spacing */
+@media (max-width: 520px) {
+  .cta-section { padding: 44px 14px; }
+  .btn { min-width: 140px; padding: 11px 18px; }
+}
